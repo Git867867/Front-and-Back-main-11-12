@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости - Контрольная</title>
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        // Проверяем сохраненную тему при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            
+            // Добавляем кнопку переключения темы в шапку
+            const header = document.querySelector('.header h1');
+            if (header) {
+                const themeButton = document.createElement('button');
+                themeButton.className = 'theme-toggle';
+                themeButton.innerHTML = savedTheme === 'dark' ? '☀️ Светлая' : '🌙 Тёмная';
+                themeButton.style.cssText = `
+                    position: absolute;
+                    right: 20px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: rgba(255,255,255,0.1);
+                    border: none;
+                    color: white;
+                    padding: 8px 16px;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    font-size: 14px;
+                    transition: all 0.3s ease;
+                `;
+                
+                themeButton.addEventListener('mouseenter', function() {
+                    this.style.background = 'rgba(255,255,255,0.2)';
+                });
+                
+                themeButton.addEventListener('mouseleave', function() {
+                    this.style.background = 'rgba(255,255,255,0.1)';
+                });
+                
+                themeButton.addEventListener('click', function() {
+                    const currentTheme = document.documentElement.getAttribute('data-theme');
+                    
+                    if (currentTheme === 'dark') {
+                        document.documentElement.removeAttribute('data-theme');
+                        this.innerHTML = '🌙 Тёмная';
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        this.innerHTML = '☀️ Светлая';
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+                
+                header.style.position = 'relative';
+                header.appendChild(themeButton);
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="page-container">
+        <header class="header">
+            <h1>Новости</h1>
+        </header>
+        
+        <nav class="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link active" href="news.html">Новости</a></li>
+                <li class="nav-item"><a class="nav-link" href="practices.html">Практики</a></li>
+                <li class="nav-item"><a class="nav-link" href="goods.html">Товары</a></li>
+                <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        
+        <main class="content">
+            <h1 class="page-title">Последние новости</h1>
+            
+            <section class="news-container">
+                <article class="news-item">
+                    <h2>Начало семестра</h2>
+                    <div class="news-meta">Опубликовано: 1 сентября 2025</div>
+                    <p>Начало учебного года</p>
+                </article>
+                
+                <article class="news-item">
+                    <h2>Контрольная работа №1</h2>
+                    <div class="news-meta">Опубликовано: 24 сентября 2025 года</div>
+                    <p>Делаем контрольную №1 по фронтенд и бэкенд разработке</p>
+                </article>
+                
+                <article class="news-item">
+                    <h2>Практические занятия 9-10</h2>
+                    <div class="news-meta">Опубликовано: 10 декабря 2025</div>
+                    <p>Завершены практические занятия по семантическим тегам, CSS Grid и модальным окнам</p>
+                </article>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>© 2025 Контрольная работа. Магомерзаев Амир Русланович</p>
+        </footer>
+    </div>
+</body>
+</html>

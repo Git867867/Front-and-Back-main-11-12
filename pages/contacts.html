@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Контрольная</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="page-container">
+        <header class="header">
+            <h1>Контакты</h1>
+        </header>
+        
+        <nav class="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+                <li class="nav-item"><a class="nav-link" href="practices.html">Практики</a></li>
+                <li class="nav-item"><a class="nav-link" href="goods.html">Товары</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        
+        <main class="content">
+            <section class="contacts-container">
+                <h2 class="section-title">Наши контакты</h2>
+                
+                <article class="contact-info">
+                    <h3>Контактная информация</h3>
+                    <p><strong>Email:</strong> ddw@mail.ru</p>
+                    <p><strong>Телефон:</strong> +7 (820) 777-35-25</p>
+                    <p><strong>Адрес:</strong> г. Астрахань, ул. Никольская, д. 323</p>
+                </article>
+                
+                <button class="contact-button" onclick="contactModal.showModal()">
+                    Связаться с нами
+                </button>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>© 2025 Контрольная работа. Магомерзаев Амир Русланович</p>
+        </footer>
+        
+        <dialog id="contactModal">
+            <div class="modal-header">
+                <h2>Форма обратной связи</h2>
+            </div>
+            
+            <div class="modal-content">
+                <form id="feedbackForm" method="dialog">
+                    <div class="form-group">
+                        <label for="name">Имя <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="Введите ваше имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (XXX) XXX-XX-XX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Категория обращения</label>
+                        <select id="category" name="category">
+                            <option value="">Выберите категорию</option>
+                            <option value="question">Вопрос по сайту</option>
+                            <option value="service">Заказ услуги</option>
+                            <option value="cooperation">Сотрудничество</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Сообщение <span class="required">*</span></label>
+                        <textarea id="message" name="message" required placeholder="Ваше сообщение..."></textarea>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-secondary">Отмена</button>
+                        <button type="button" class="btn btn-primary" onclick="submitForm()">Отправить</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+        
+        <script>
+            // Проверяем сохраненную тему при загрузке страницы
+            document.addEventListener('DOMContentLoaded', function() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+                
+                // Добавляем кнопку переключения темы в шапку
+                const header = document.querySelector('.header h1');
+                if (header) {
+                    const themeButton = document.createElement('button');
+                    themeButton.className = 'theme-toggle';
+                    themeButton.innerHTML = savedTheme === 'dark' ? '☀️ Светлая' : '🌙 Тёмная';
+                    themeButton.style.cssText = `
+                        position: absolute;
+                        right: 20px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        background: rgba(255,255,255,0.1);
+                        border: none;
+                        color: white;
+                        padding: 8px 16px;
+                        border-radius: 20px;
+                        cursor: pointer;
+                        font-size: 14px;
+                        transition: all 0.3s ease;
+                    `;
+                    
+                    themeButton.addEventListener('mouseenter', function() {
+                        this.style.background = 'rgba(255,255,255,0.2)';
+                    });
+                    
+                    themeButton.addEventListener('mouseleave', function() {
+                        this.style.background = 'rgba(255,255,255,0.1)';
+                    });
+                    
+                    themeButton.addEventListener('click', function() {
+                        const currentTheme = document.documentElement.getAttribute('data-theme');
+                        
+                        if (currentTheme === 'dark') {
+                            document.documentElement.removeAttribute('data-theme');
+                            this.innerHTML = '🌙 Тёмная';
+                            localStorage.setItem('theme', 'light');
+                        } else {
+                            document.documentElement.setAttribute('data-theme', 'dark');
+                            this.innerHTML = '☀️ Светлая';
+                            localStorage.setItem('theme', 'dark');
+                        }
+                    });
+                    
+                    header.style.position = 'relative';
+                    header.appendChild(themeButton);
+                }
+            });
+
+            function submitForm() {
+                const form = document.getElementById('feedbackForm');
+                const formData = new FormData(form);
+                
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+                
+                const data = {
+                    name: formData.get('name'),
+                    phone: formData.get('phone'),
+                    email: formData.get('email'),
+                    category: formData.get('category'),
+                    message: formData.get('message')
+                };
+                
+                console.log('Данные формы:', data);
+                
+                alert('Спасибо! Ваше сообщение отправлено. Мы ответим в течение 24 часов.');
+                
+                document.getElementById('contactModal').close();
+                form.reset();
+            }
+            
+            document.getElementById('contactModal').addEventListener('click', function(event) {
+                if (event.target === this) {
+                    this.close();
+                }
+            });
+            
+            document.getElementById('feedbackForm').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter' && event.target.type !== 'textarea') {
+                    event.preventDefault();
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>
